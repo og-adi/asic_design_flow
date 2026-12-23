@@ -11,7 +11,7 @@ module Testbench();
 		Clock=1'b0;
 		Reset=1'b1;        //reset the counter at t=0
 		#100 Reset=1'b0;  //remove reset at t=100
-		#2000 Reset=1'b1;  //remove reset at t=2100
+		#2000 Reset=1'b1; //assert reset again at t=2100
 		#400 $finish;   //end the simulation after t=2500
 	end
 	

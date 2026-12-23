@@ -1,6 +1,20 @@
+[← Day 3](../day3/README.md) · [Main README](../README.md)
+
 # Day 4: Advanced SDC & STA Timing Constraints
 
-Building directly on the `day3/tutorial_day3/top.v` netlist and `toy.lib` (`time_unit: 1ps`, `capacitive_load_unit: 1ff`), this note expands a minimal clock + IO delay file into realistic Synopsys Design Constraints (SDC) for Static Timing Analysis (OpenSTA).
+**Stage:** Static Timing Analysis (STA) — Constraints  
+**Goal:** Expand the minimal Day 3 `top.sdc` into realistic Synopsys Design Constraints (SDC) for `day3/tutorial_day3/top.v` (`time_unit: 1ps`, `capacitive_load_unit: 1ff`).
+
+---
+
+## Files in This Folder
+
+| File | Role |
+|---|---|
+| [`advanced.sdc`](advanced.sdc) | Virtual clock, uncertainty, latency, max/min IO delays, drive/load, and timing exceptions |
+| [`run_sta.tcl`](run_sta.tcl) | OpenSTA script running `check_setup`, `report_clock_properties`, WNS/TNS, and path checks |
+
+---
 
 ## Paths in `day3/tutorial_day3/top.v`
 
@@ -12,6 +26,8 @@ Building directly on the `day3/tutorial_day3/top.v` netlist and `toy.lib` (`time
 | Register → Register (short) | `F2/Q -> F3/D` (critical for hold checks) |
 | Register → Output | `F3/Q -> B2 (BUF) -> out` |
 | Async Reset | `reset -> F1/RN, F2/RN, F3/RN` |
+
+---
 
 ## Key Constraints Explained
 
@@ -59,13 +75,29 @@ set_multicycle_path 2 -setup -from [get_cells F1] -to [get_cells F2]
 set_multicycle_path 1 -hold  -from [get_cells F1] -to [get_cells F2]
 ```
 
+---
+
 ## Common Pitfalls
 1. **Forgetting `-hold` after `-setup` multicycle**: Setting `set_multicycle_path 2 -setup` alone shifts the hold check forward by 1 cycle, creating huge artificial hold violations.
 2. **Overusing `set_false_path`**: Hiding real setup/hold bugs instead of fixing them. Always document why a path is false.
 3. **Unit mismatch**: `toy.lib` uses `1ps` and `1ff` — always verify `time_unit` and `capacitive_load_unit` in the Liberty header before writing numbers in SDC.
 4. **Ignoring `-min` IO delays**: Supplying only a single `set_input_delay` value applies the same bound to both setup and hold, which can hide min-delay/hold problems.
 
-## Quick Takeaways
-- `advanced.sdc` applies these constraints to the Day 3 circuit.
-- `run_sta.tcl` runs OpenSTA with summary checks (`check_setup`, `report_wns`, `report_tns`, setup and hold path reports).
-- Next topic (Day 5): setup vs. hold slack equations and how to fix violations.
+---
+
+## Try It Locally
+
+```bash
+cd day4
+sta run_sta.tcl
+```
+
+---
+
+## Self-Check Questions
+
+1. Why does `set_clock_uncertainty -setup` typically include jitter, while `-hold` generally does not?
+2. If you add `set_multicycle_path 3 -setup -from [get_cells F1] -to [get_cells F2]`, what matching `-hold` command should you write?
+3. Why is a virtual clock (`VCLK`) useful instead of constraining IO delays directly against `CLK`?
+
+**Next up (Day 5):** Setup vs. hold slack equations, path groups, and fixing violations in STA.
