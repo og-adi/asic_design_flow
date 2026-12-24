@@ -1,4 +1,4 @@
-[← Day 3](../day3/README.md) · [Main README](../README.md)
+[← Day 3](../day3/README.md) · [Main README](../README.md) · [Next: Day 5 →](../day5/README.md)
 
 # Day 4: Advanced SDC & STA Timing Constraints
 
