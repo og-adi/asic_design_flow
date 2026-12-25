@@ -33,6 +33,7 @@ A hands-on, day-by-day study repository for learning the **digital ASIC design f
 | [Day 3](day3/README.md) | STA (Basics) | First OpenSTA timing run with Liberty `.lib` and minimal `.sdc` | `top.v`, `top.sdc`, `toy.lib`, `test.tcl` | Done |
 | [Day 4](day4/README.md) | STA (Constraints) | Advanced SDC: virtual clocks, uncertainty, IO bounds, exceptions | `advanced.sdc`, `run_sta.tcl` | Done |
 | [Day 5](day5/README.md) | STA (Setup & Hold) | Setup vs. hold slack equations, path groups, violation fixes, OpenSTA flags | `check_timing.tcl`, `slack_calc.py` | Done |
+| [Day 6](day6/README.md) | Synthesis (Yosys) | Yosys deep dive: FSM encoding, tech mapping (`dfflibmap` + `abc`), `.lib` arcs | `fsm_example.v`, `synth_deep.ys` | Done |
 
 ---
 
@@ -41,7 +42,7 @@ A hands-on, day-by-day study repository for learning the **digital ASIC design f
 Because RTL fundamentals are already covered, upcoming daily commits focus on turning RTL into silicon:
 
 - [x] **Day 5 — STA:** Setup vs. hold slack equations, path groups, fixing violations, OpenSTA reporting
-- [ ] **Day 6 — Synthesis:** Yosys deep dive — elaboration, tech mapping (`dfflibmap` + `abc`), FSMs, area/cell stats
+- [x] **Day 6 — Synthesis:** Yosys deep dive — elaboration, tech mapping (`dfflibmap` + `abc`), FSMs, area/cell stats
 - [ ] **Day 7 — Verification:** Gate-Level Simulation (GLS) & SDF back-annotation concepts
 - [ ] **Day 8 — Physical Design:** Floorplanning (die/core area, utilization, aspect ratio, macros, IO pins, halos)
 - [ ] **Day 9 — Physical Design:** Power planning / PDN (rings, stripes, rails, IR drop, EM, decaps)

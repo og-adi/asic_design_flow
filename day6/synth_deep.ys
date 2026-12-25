@@ -1,0 +1,46 @@
+# Day 6: Yosys ASIC Synthesis Deep Dive
+# Run from inside day6/:  yosys -s synth_deep.ys
+# Maps fsm_example.v onto ../day3/tutorial_day3/toy.lib (no duplicate .lib needed).
+
+# 1. Read RTL and check hierarchy
+read_verilog fsm_example.v
+hierarchy -check -top traffic_fsm
+
+# 2. Convert behavioral always blocks into generic muxes/registers and optimize
+proc
+opt
+
+# 3. Extract FSMs and explore encoding (try: one-hot, binary, or auto)
+fsm_detect
+fsm_extract
+fsm_opt
+fsm_recode -encoding one-hot
+fsm_map
+opt
+
+# 4. Optional: flatten hierarchy so optimization can cross module boundaries
+# (Single module here, included to show placement in a real hierarchical flow)
+flatten
+opt_clean -purge
+
+# 5. Break coarse operators (muxes, comparators) into 1-bit generic logic
+techmap
+opt
+
+# 6. Technology-map sequential cells (DFFs) to Liberty library cells
+dfflibmap -liberty ../day3/tutorial_day3/toy.lib
+
+# 7. Technology-map combinational logic with ABC
+#    -D 1000 targets 1000 ps (1 ns / 1 GHz) matching Day 3-5 SDC clock period
+abc -liberty ../day3/tutorial_day3/toy.lib -D 1000
+
+# 8. Replace any residual X/undef drivers, strip unused logic, and sanity-check
+setundef -zero
+opt_clean -purge
+check -assert
+
+# 9. Print mapped cell counts and total cell area from toy.lib
+stat -liberty ../day3/tutorial_day3/toy.lib
+
+# 10. Write clean gate-level Verilog netlist for OpenSTA / GLS / OpenROAD
+write_verilog -noattr -noexpr -nohex traffic_fsm_mapped.v

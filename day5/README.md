@@ -1,4 +1,4 @@
-[← Day 4](../day4/README.md) · [Main README](../README.md)
+[← Day 4](../day4/README.md) · [Main README](../README.md) · [Next: Day 6 →](../day6/README.md)
 
 # Day 5: Setup vs. Hold Timing Analysis
 
