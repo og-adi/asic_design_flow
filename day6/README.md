@@ -1,4 +1,4 @@
-[← Day 5](../day5/README.md) · [Main README](../README.md)
+[← Day 5](../day5/README.md) · [Main README](../README.md) · [Next: Day 7 →](../day7/README.md)
 
 # Day 6: Yosys Synthesis Deep Dive
 

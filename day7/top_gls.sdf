@@ -1,0 +1,123 @@
+// Day 7: Illustrative IEEE 1497 SDF 3.0 file for ../day3/tutorial_day3/top.v
+// Values are educational study numbers in 1ps units using (min:typ:max) triplets.
+// In a real ASIC flow, OpenSTA / PrimeTime / Innovus generates this file from
+// Liberty (.lib) + extracted RC parasitics (.spef).
+
+(DELAYFILE
+  (SDFVERSION "3.0")
+  (DESIGN "top")
+  (DATE "2026-12-26")
+  (VENDOR "asic_design_flow_study")
+  (PROGRAM "illustrative_example")
+  (VERSION "1.0")
+  (DIVIDER /)
+  (VOLTAGE 0.9:1.0:1.1)
+  (PROCESS "fast:typ:slow")
+  (TEMPERATURE -40:25:125)
+  (TIMESCALE 1ps)
+
+  // Interconnect delays between cell pins (post-P&R wire RC delays)
+  (CELL
+    (CELLTYPE "top")
+    (INSTANCE)
+    (DELAY
+      (ABSOLUTE
+        (INTERCONNECT b I1/I (1:2:4) (1:2:4))
+        (INTERCONNECT I1/ZN F1/D (2:4:7) (2:4:7))
+        (INTERCONNECT F1/Q I2/I (3:5:9) (3:5:9))
+        (INTERCONNECT I2/ZN B1/I (2:3:6) (2:3:6))
+        (INTERCONNECT B1/Z N1/A2 (3:6:10) (3:6:10))
+        (INTERCONNECT a N1/A1 (2:4:8) (2:4:8))
+        (INTERCONNECT N1/ZN I3/I (2:4:7) (2:4:7))
+        (INTERCONNECT I3/ZN F2/D (2:5:9) (2:5:9))
+        (INTERCONNECT F2/Q F3/D (1:2:4) (1:2:4))
+        (INTERCONNECT F3/Q B2/I (2:4:7) (2:4:7))
+        (INTERCONNECT B2/Z out (4:8:14) (4:8:14))
+      )
+    )
+  )
+
+  // Combinational cell propagation delays (IOPATH)
+  (CELL
+    (CELLTYPE "INV")
+    (INSTANCE I1)
+    (DELAY (ABSOLUTE (IOPATH I ZN (10:16:26) (9:14:24))))
+  )
+  (CELL
+    (CELLTYPE "INV")
+    (INSTANCE I2)
+    (DELAY (ABSOLUTE (IOPATH I ZN (11:18:29) (10:16:27))))
+  )
+  (CELL
+    (CELLTYPE "INV")
+    (INSTANCE I3)
+    (DELAY (ABSOLUTE (IOPATH I ZN (10:17:28) (10:15:25))))
+  )
+  (CELL
+    (CELLTYPE "BUF")
+    (INSTANCE B1)
+    (DELAY (ABSOLUTE (IOPATH I Z (18:28:44) (17:26:42))))
+  )
+  (CELL
+    (CELLTYPE "BUF")
+    (INSTANCE B2)
+    (DELAY (ABSOLUTE (IOPATH I Z (22:34:54) (20:32:50))))
+  )
+  (CELL
+    (CELLTYPE "NAND2")
+    (INSTANCE N1)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH A1 ZN (14:22:36) (13:21:34))
+        (IOPATH A2 ZN (15:24:39) (14:22:37))
+      )
+    )
+  )
+
+  // Sequential cell delays and timing checks (setup, hold, recovery)
+  (CELL
+    (CELLTYPE "DFFRNQ")
+    (INSTANCE F1)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH (posedge CLK) Q (45:72:110) (42:68:106))
+        (IOPATH (negedge RN)  Q ()           (35:58:92))
+      )
+    )
+    (TIMINGCHECK
+      (SETUP    D (posedge CLK) (25:40:60))
+      (HOLD     D (posedge CLK) (8:12:18))
+      (RECOVERY (posedge RN) (posedge CLK) (15:25:40))
+    )
+  )
+  (CELL
+    (CELLTYPE "DFFRNQ")
+    (INSTANCE F2)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH (posedge CLK) Q (45:72:110) (42:68:106))
+        (IOPATH (negedge RN)  Q ()           (35:58:92))
+      )
+    )
+    (TIMINGCHECK
+      (SETUP    D (posedge CLK) (25:40:60))
+      (HOLD     D (posedge CLK) (8:12:18))
+      (RECOVERY (posedge RN) (posedge CLK) (15:25:40))
+    )
+  )
+  (CELL
+    (CELLTYPE "DFFRNQ")
+    (INSTANCE F3)
+    (DELAY
+      (ABSOLUTE
+        (IOPATH (posedge CLK) Q (45:72:110) (42:68:106))
+        (IOPATH (negedge RN)  Q ()           (35:58:92))
+      )
+    )
+    (TIMINGCHECK
+      (SETUP    D (posedge CLK) (25:40:60))
+      (HOLD     D (posedge CLK) (8:12:18))
+      (RECOVERY (posedge RN) (posedge CLK) (15:25:40))
+    )
+  )
+)
