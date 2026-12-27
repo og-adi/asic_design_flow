@@ -1,0 +1,6 @@
+{
+  "stage": "Physical Design",
+  "summary": "Placement: global, legalization, detailed, HPWL congestion & physical cells",
+  "key_files": ["placement.tcl"],
+  "commit_title": "Add placement stages, HPWL congestion notes, and OpenROAD script"
+}

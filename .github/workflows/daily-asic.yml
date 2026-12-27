@@ -1,0 +1,48 @@
+name: Daily ASIC Design Flow Commit
+
+on:
+  schedule:
+    # Fires daily at 03:30 UTC (09:00 AM IST), then sleeps a random delay
+    # (0 to 10800 s / 0–3 hours) so commits land randomly between 9:00 AM and 12:00 PM IST.
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_delay:
+        description: 'Skip the random delay (recommended for manual runs)'
+        required: false
+        default: 'true'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-asic-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-next-day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+
+    steps:
+      - name: Random daily delay (scheduled runs only)
+        if: github.event_name == 'schedule' || github.event.inputs.skip_delay != 'true'
+        run: |
+          DELAY=$(( (RANDOM * 32768 + RANDOM) % 10800 ))
+          echo "Sleeping ${DELAY}s (~$((DELAY / 60)) min) for random daily publish time..."
+          sleep "$DELAY"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 5
+
+      - name: Publish next day lesson from curriculum queue
+        env:
+          TZ: Asia/Kolkata
+        run: |
+          git config user.name "Aditya Gupta"
+          git config user.email "aditya052007@gmail.com"
+          python3 .github/scripts/publish_next_day.py

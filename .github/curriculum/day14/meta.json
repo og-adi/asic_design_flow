@@ -1,0 +1,6 @@
+{
+  "stage": "Signoff Prep",
+  "summary": "Physical verification: DRC, LVS, ERC, metal density & dummy fill",
+  "key_files": ["signoff_checks.py"],
+  "commit_title": "Add physical verification notes (DRC/LVS/ERC/fill) and signoff checker"
+}

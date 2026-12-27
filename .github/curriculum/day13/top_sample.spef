@@ -1,0 +1,63 @@
+*SPEF "IEEE 1481-1998"
+*DESIGN "top"
+*DATE "2026-12-31"
+*VENDOR "asic_design_flow_study"
+*PROGRAM "illustrative_rcx"
+*VERSION "1.0"
+*DESIGN_FLOW "NETLIST_TYPE_VERILOG"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER [ ]
+*T_UNIT 1 PS
+*C_UNIT 1 FF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+// Short numeric IDs keep multi-million-net SPEF files compact
+*NAME_MAP
+*1 y1
+*2 y2
+*3 y4
+*4 y7
+
+// Net y1: I1/ZN -> F1/D (short local route)
+*D_NET *1 2.40
+*CONN
+*I I1:ZN O *D INV
+*I F1:D I *D DFFRNQ
+*CAP
+1 I1:ZN 0.65
+2 *1:1 0.75
+3 F1:D 1.00
+*RES
+1 I1:ZN *1:1 18.5
+2 *1:1 F1:D 24.0
+*END
+
+// Net y4: B1/Z -> N1/A2 (longer wire with coupling cap Cc to net y2!)
+*D_NET *3 6.10
+*CONN
+*I B1:Z O *D BUF
+*I N1:A2 I *D NAND2
+*CAP
+1 B1:Z 1.20
+2 *3:1 1.70
+// Coupling capacitance (Cc = 1.20 fF) between node *3:1 and neighbor *2:1
+3 *3:1 *2:1 1.20
+4 N1:A2 2.00
+*RES
+1 B1:Z *3:1 45.0
+2 *3:1 N1:A2 52.0
+*END
+
+// Net y7: F2/Q -> F3/D (direct back-to-back flop hop, minimal R/C)
+*D_NET *4 1.85
+*CONN
+*I F2:Q O *D DFFRNQ
+*I F3:D I *D DFFRNQ
+*CAP
+1 F2:Q 0.85
+2 F3:D 1.00
+*RES
+1 F2:Q F3:D 12.0
+*END

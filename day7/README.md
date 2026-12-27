@@ -1,4 +1,4 @@
-[← Day 6](../day6/README.md) · [Main README](../README.md)
+[← Day 6](../day6/README.md) · [Main README](../README.md) · [Next: Day 8 →](../day8/README.md)
 
 # Day 7: Gate-Level Simulation (GLS) & SDF Back-Annotation
 
