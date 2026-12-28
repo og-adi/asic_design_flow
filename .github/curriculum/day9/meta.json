@@ -1,6 +1,0 @@
-{
-  "stage": "Physical Design",
-  "summary": "Power planning (PDN): rings, stripes, rails, IR drop, EM & decaps",
-  "key_files": ["pdn.tcl", "ir_drop_calc.py"],
-  "commit_title": "Add power planning (PDN) notes, OpenROAD script, and IR-drop calculator"
-}

@@ -1,4 +1,4 @@
-[← Day 7](../day7/README.md) · [Main README](../README.md)
+[← Day 7](../day7/README.md) · [Main README](../README.md) · [Next: Day 9 →](../day9/README.md)
 
 # Day 8: Floorplanning (Die, Core, Macros, IO & Halos)
 
