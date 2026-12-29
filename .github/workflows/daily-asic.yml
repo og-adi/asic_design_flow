@@ -2,9 +2,10 @@ name: Daily ASIC Design Flow Commit
 
 on:
   schedule:
-    # Fires daily at 03:30 UTC (09:00 AM IST), then sleeps a random delay
-    # (0 to 10800 s / 0–3 hours) so commits land randomly between 9:00 AM and 12:00 PM IST.
-    - cron: '30 3 * * *'
+    # Fires daily at 00:17 UTC (05:47 AM IST), an off-peak minute so GitHub
+    # Actions cron delays still finish comfortably inside the same IST day.
+    # Adds a small random delay (0 to 2700 s / 0–45 min) on top of cron jitter.
+    - cron: '17 0 * * *'
   workflow_dispatch:
     inputs:
       skip_delay:
@@ -23,13 +24,13 @@ concurrency:
 jobs:
   publish-next-day:
     runs-on: ubuntu-latest
-    timeout-minutes: 210
+    timeout-minutes: 60
 
     steps:
       - name: Random daily delay (scheduled runs only)
         if: github.event_name == 'schedule' || github.event.inputs.skip_delay != 'true'
         run: |
-          DELAY=$(( (RANDOM * 32768 + RANDOM) % 10800 ))
+          DELAY=$(( (RANDOM * 32768 + RANDOM) % 2700 ))
           echo "Sleeping ${DELAY}s (~$((DELAY / 60)) min) for random daily publish time..."
           sleep "$DELAY"
 
