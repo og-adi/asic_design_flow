@@ -1,4 +1,4 @@
-[← Day 8](../day8/README.md) · [Main README](../README.md)
+[← Day 8](../day8/README.md) · [Main README](../README.md) · [Next: Day 10 →](../day10/README.md)
 
 # Day 9: Power Planning / PDN (Rings, Stripes, Rails, IR Drop & EM)
 

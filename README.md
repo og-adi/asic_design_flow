@@ -37,6 +37,7 @@ A hands-on, day-by-day study repository for learning the **digital ASIC design f
 | [Day 7](day7/README.md) | Verification (GLS) | Gate-level simulation & SDF 3.0 back-annotation (`IOPATH`, `INTERCONNECT`, X-prop) | `top_gls.sdf`, `tb_gls.v` | Done |
 | [Day 8](day8/README.md) | Physical Design | Floorplanning: die/core area, utilization, aspect ratio, macros, IO pins, halos | `floorplan.tcl`, `floorplan_calc.py` | Done |
 | [Day 9](day9/README.md) | Physical Design | Power planning (PDN): rings, stripes, rails, IR drop, EM & decaps | `pdn.tcl`, `ir_drop_calc.py` | Done |
+| [Day 10](day10/README.md) | Physical Design | Placement: global, legalization, detailed, HPWL congestion & physical cells | `placement.tcl` | Done |
 
 ---
 
@@ -49,7 +50,7 @@ Because RTL fundamentals are already covered, upcoming daily commits focus on tu
 - [x] **Day 7 — Verification:** Gate-Level Simulation (GLS) & SDF back-annotation concepts
 - [x] **Day 8 — Physical Design:** Floorplanning (die/core area, utilization, aspect ratio, macros, IO pins, halos)
 - [x] **Day 9 — Physical Design:** Power planning / PDN (rings, stripes, rails, IR drop, EM, decaps)
-- [ ] **Day 10 — Physical Design:** Placement (global, legalization, detailed, HPWL congestion, tap/tie/endcap cells)
+- [x] **Day 10 — Physical Design:** Placement (global, legalization, detailed, HPWL congestion, tap/tie/endcap cells)
 - [ ] **Day 11 — Physical Design:** Clock Tree Synthesis (CTS — skew, latency, H-tree/mesh, NDR rules, post-CTS STA)
 - [ ] **Day 12 — Physical Design:** Routing (global vs. detailed, metal stack/vias, antenna diodes, crosstalk/SI)
 - [ ] **Day 13 — Signoff Prep:** Parasitic extraction (RC extraction, SPEF walkthrough, WLM vs. extracted RC)
