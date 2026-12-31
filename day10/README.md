@@ -1,4 +1,4 @@
-[← Day 9](../day9/README.md) · [Main README](../README.md)
+[← Day 9](../day9/README.md) · [Main README](../README.md) · [Next: Day 11 →](../day11/README.md)
 
 # Day 10: Standard-Cell Placement (Global, Legalization & Detailed)
 

@@ -38,6 +38,7 @@ A hands-on, day-by-day study repository for learning the **digital ASIC design f
 | [Day 8](day8/README.md) | Physical Design | Floorplanning: die/core area, utilization, aspect ratio, macros, IO pins, halos | `floorplan.tcl`, `floorplan_calc.py` | Done |
 | [Day 9](day9/README.md) | Physical Design | Power planning (PDN): rings, stripes, rails, IR drop, EM & decaps | `pdn.tcl`, `ir_drop_calc.py` | Done |
 | [Day 10](day10/README.md) | Physical Design | Placement: global, legalization, detailed, HPWL congestion & physical cells | `placement.tcl` | Done |
+| [Day 11](day11/README.md) | Physical Design | CTS: skew, insertion delay, H-tree/mesh, NDR rules & post-CTS hold fixing | `cts.tcl` | Done |
 
 ---
 
@@ -51,7 +52,7 @@ Because RTL fundamentals are already covered, upcoming daily commits focus on tu
 - [x] **Day 8 — Physical Design:** Floorplanning (die/core area, utilization, aspect ratio, macros, IO pins, halos)
 - [x] **Day 9 — Physical Design:** Power planning / PDN (rings, stripes, rails, IR drop, EM, decaps)
 - [x] **Day 10 — Physical Design:** Placement (global, legalization, detailed, HPWL congestion, tap/tie/endcap cells)
-- [ ] **Day 11 — Physical Design:** Clock Tree Synthesis (CTS — skew, latency, H-tree/mesh, NDR rules, post-CTS STA)
+- [x] **Day 11 — Physical Design:** Clock Tree Synthesis (CTS — skew, latency, H-tree/mesh, NDR rules, post-CTS STA)
 - [ ] **Day 12 — Physical Design:** Routing (global vs. detailed, metal stack/vias, antenna diodes, crosstalk/SI)
 - [ ] **Day 13 — Signoff Prep:** Parasitic extraction (RC extraction, SPEF walkthrough, WLM vs. extracted RC)
 - [ ] **Day 14 — Signoff Prep:** Physical verification (DRC, LVS, ERC, metal density/fill)

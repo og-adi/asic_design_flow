@@ -1,6 +1,0 @@
-{
-  "stage": "Physical Design",
-  "summary": "CTS: skew, insertion delay, H-tree/mesh, NDR rules & post-CTS hold fixing",
-  "key_files": ["cts.tcl"],
-  "commit_title": "Add Clock Tree Synthesis (CTS) notes and OpenROAD script"
-}
