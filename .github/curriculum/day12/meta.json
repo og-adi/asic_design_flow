@@ -1,6 +1,0 @@
-{
-  "stage": "Physical Design",
-  "summary": "Routing: global vs. detailed, metal stack, antenna diodes & crosstalk/SI",
-  "key_files": ["route.tcl"],
-  "commit_title": "Add routing stages, antenna effect, crosstalk notes, and OpenROAD script"
-}

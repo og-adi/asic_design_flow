@@ -39,6 +39,7 @@ A hands-on, day-by-day study repository for learning the **digital ASIC design f
 | [Day 9](day9/README.md) | Physical Design | Power planning (PDN): rings, stripes, rails, IR drop, EM & decaps | `pdn.tcl`, `ir_drop_calc.py` | Done |
 | [Day 10](day10/README.md) | Physical Design | Placement: global, legalization, detailed, HPWL congestion & physical cells | `placement.tcl` | Done |
 | [Day 11](day11/README.md) | Physical Design | CTS: skew, insertion delay, H-tree/mesh, NDR rules & post-CTS hold fixing | `cts.tcl` | Done |
+| [Day 12](day12/README.md) | Physical Design | Routing: global vs. detailed, metal stack, antenna diodes & crosstalk/SI | `route.tcl` | Done |
 
 ---
 
@@ -53,7 +54,7 @@ Because RTL fundamentals are already covered, upcoming daily commits focus on tu
 - [x] **Day 9 — Physical Design:** Power planning / PDN (rings, stripes, rails, IR drop, EM, decaps)
 - [x] **Day 10 — Physical Design:** Placement (global, legalization, detailed, HPWL congestion, tap/tie/endcap cells)
 - [x] **Day 11 — Physical Design:** Clock Tree Synthesis (CTS — skew, latency, H-tree/mesh, NDR rules, post-CTS STA)
-- [ ] **Day 12 — Physical Design:** Routing (global vs. detailed, metal stack/vias, antenna diodes, crosstalk/SI)
+- [x] **Day 12 — Physical Design:** Routing (global vs. detailed, metal stack/vias, antenna diodes, crosstalk/SI)
 - [ ] **Day 13 — Signoff Prep:** Parasitic extraction (RC extraction, SPEF walkthrough, WLM vs. extracted RC)
 - [ ] **Day 14 — Signoff Prep:** Physical verification (DRC, LVS, ERC, metal density/fill)
 - [ ] **Day 15+ — Advanced Topics:** PVT corners & MCMM, OCV/AOCV/POCV, ECO flows, DFT/scan chains/ATPG, SRAM macros, OpenROAD Tcl flow scripts, UPF low-power & clock gating, CDC/RDC synchronizers, IO pads & tapeout signoff checklist

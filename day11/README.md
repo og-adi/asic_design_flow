@@ -1,4 +1,4 @@
-[← Day 10](../day10/README.md) · [Main README](../README.md)
+[← Day 10](../day10/README.md) · [Main README](../README.md) · [Next: Day 12 →](../day12/README.md)
 
 # Day 11: Clock Tree Synthesis (CTS)
 
