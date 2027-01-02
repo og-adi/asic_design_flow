@@ -1,4 +1,4 @@
-[← Day 11](../day11/README.md) · [Main README](../README.md)
+[← Day 11](../day11/README.md) · [Main README](../README.md) · [Next: Day 13 →](../day13/README.md)
 
 # Day 12: Routing (Global, Detailed, Antenna & Crosstalk)
 

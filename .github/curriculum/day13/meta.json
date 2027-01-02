@@ -1,6 +1,0 @@
-{
-  "stage": "Signoff Prep",
-  "summary": "Parasitic extraction: RC extraction, SPEF format walkthrough & WLM vs. extracted RC",
-  "key_files": ["top_sample.spef"],
-  "commit_title": "Add parasitic extraction notes and annotated SPEF sample for top.v"
-}
